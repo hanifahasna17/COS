@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>By Hanadalynkid (@hanadalynkid) — Content OS Manajemen Waktu IRT</title>
+  <style>
+    :root {
+      --cream: #FFFDF7;
+      --peach: #FFF3E0;
+      --butter: #FFFBEB;
+      --coral: #FF6B4A;
+      --coral-dark: #E04D2D;
+      --amber: #FFB703;
+      --amber-deep: #9A5B00;
+      --mint: #00A896;
+      --mint-dark: #007A6E;
+      --berry: #EC4899;
+      --berry-dark: #BE185D;
+      --ink: #2D2622;
+      --muted: #6E6259;
+      --border: #F2DFC8;
+      --card: #FFFFFF;
+      --shadow: 0 8px 24px -10px rgba(45, 38, 34, 0.10);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--cream);
+      background-image:
+        radial-gradient(circle at 10% 5%, rgba(255, 183, 3, 0.16) 0%, transparent 34%),
+        radial-gradient(circle at 92% 10%, rgba(255, 107, 74, 0.12) 0%, transparent 36%),
+        radial-gradient(circle at 86% 85%, rgba(0, 168, 150, 0.10) 0%, transparent 36%);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Typography Helpers */
+    h1, h2, h3, h4 {
+      color: var(--ink);
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: var(--muted);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 247, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--coral), var(--amber), var(--berry));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 900;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(255, 107, 74, 0.28);
+    }
+
+    .brand-text .brand-sub {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--coral);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-text .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--peach);
+      padding: 5px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .nav-tab:hover {
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .nav-tab.active-intro {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(255, 107, 74, 0.28);
+    }
+
+    .nav-tab.active-v1 {
+      background: var(--mint);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0, 168, 150, 0.28);
+    }
+
+    .nav-tab.active-v2 {
+      background: var(--amber);
+      color: var(--ink);
+      box-shadow: 0 4px 10px rgba(255, 183, 3, 0.30);
+    }
+
+    /* Views */
+    .view-section {
+      display: none;
+      padding: 24px 0 60px;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-peach {
+      background: linear-gradient(145deg, var(--peach) 0%, var(--butter) 60%, #FFFFFF 100%);
+      border-color: #F5CFA0;
+    }
+
+    .card-mint {
+      border-color: rgba(0, 168, 150, 0.42);
+    }
+
+    .card-amber {
+      border-color: rgba(255, 183, 3, 0.55);
+    }
+
+    .card-coral {
+      border-color: rgba(255, 107, 74, 0.45);
+    }
+
+    .card-berry {
+      border-color: rgba(236, 72, 153, 0.35);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: 1fr; }
+      .topbar-inner { justify-content: center; }
+      .brand { width: 100%; justify-content: center; }
+      .nav-tabs { width: 100%; justify-content: space-between; }
+      .nav-tab { flex: 1; text-align: center; padding: 9px 10px; font-size: 12px; }
+      .card { padding: 16px; }
+    }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--peach);
+      color: var(--amber-deep);
+    }
+
+    .badge-mint { background: rgba(0, 168, 150, 0.14); color: var(--mint-dark); }
+    .badge-coral { background: rgba(255, 107, 74, 0.14); color: var(--coral-dark); }
+    .badge-amber { background: rgba(255, 183, 3, 0.24); color: var(--amber-deep); }
+    .badge-berry { background: rgba(236, 72, 153, 0.14); color: var(--berry-dark); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1.5px solid transparent;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 16px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-coral:hover { background: var(--coral-dark); }
+
+    .btn-mint { background: var(--mint); color: #fff; }
+    .btn-mint:hover { background: var(--mint-dark); }
+
+    .btn-amber { background: var(--amber); color: var(--ink); }
+    .btn-amber:hover { background: #E9A600; }
+
+    .btn-berry { background: var(--berry); color: #fff; }
+    .btn-berry:hover { background: var(--berry-dark); }
+
+    .btn-soft {
+      background: var(--peach);
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-soft:hover { background: #FFE8C8; }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { background: var(--butter); }
+
+    .btn-danger {
+      background: rgba(236, 72, 153, 0.12);
+      color: var(--berry-dark);
+      border-color: rgba(236, 72, 153, 0.25);
+    }
+    .btn-danger:hover { background: rgba(236, 72, 153, 0.22); }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 11.5px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Inputs */
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--coral);
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 64px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    /* Quiz */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-top: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--coral);
+      background: var(--butter);
+    }
+
+    .quiz-option.selected {
+      background: rgba(255, 107, 74, 0.12);
+      border-color: var(--coral);
+      color: var(--coral-dark);
+      font-weight: 800;
+    }
+
+    .quiz-result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(120deg, var(--peach), #FFFFFF, rgba(0, 168, 150, 0.12));
+      border: 2px solid var(--amber);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Date Bar */
+    .date-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .date-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .date-controls input[type="date"] {
+      width: auto;
+      font-weight: 700;
+      padding: 7px 10px;
+    }
+
+    .archive-panel {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border);
+    }
+
+    .archive-panel.open {
+      display: block;
+    }
+
+    .archive-card {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .archive-card.current {
+      border-color: var(--coral);
+      background: var(--peach);
+    }
+
+    /* Switch Toggle */
+    .switch-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--peach);
+      border: 1.5px solid var(--border);
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+    }
+
+    .switch-track {
+      width: 44px;
+      height: 24px;
+      background: #D8C7B4;
+      border-radius: 999px;
+      position: relative;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-track.on {
+      background: var(--coral);
+    }
+
+    .switch-knob {
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.2s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    }
+
+    .switch-track.on .switch-knob {
+      transform: translateX(20px);
+    }
+
+    /* Phase & Checklist Items */
+    .phase-card {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .check-row input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--mint);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-row.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    /* Timer Box */
+    .timer-box {
+      background: linear-gradient(155deg, var(--peach), var(--butter));
+      border: 2px solid rgba(255, 107, 74, 0.45);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .timer-display {
+      font-size: 48px;
+      font-weight: 900;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      margin: 12px 0 6px;
+      letter-spacing: -0.03em;
+    }
+
+    .timer-presets {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      background: #fff;
+    }
+
+    th {
+      background: var(--peach);
+      color: var(--ink);
+      font-weight: 800;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1.5px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #F6E9DA;
+      vertical-align: middle;
+    }
+
+    /* Flex Helpers */
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .row-gap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stack-sm {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mt-1 { margin-top: 6px; }
+    .mt-2 { margin-top: 12px; }
+    .mt-3 { margin-top: 18px; }
+    .mb-1 { margin-bottom: 6px; }
+    .mb-2 { margin-bottom: 12px; }
+
+    .text-sm { font-size: 12.5px; }
+    .text-xs { font-size: 11.5px; }
+    .fw-bold { font-weight: 800; }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--ink);
+      color: var(--cream);
+      border: 1.5px solid var(--amber);
+      padding: 11px 16px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+      animation: fadeUp 0.2s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .footer {
+      text-align: center;
+      padding: 18px 16px 36px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .print-header {
+      display: none;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--amber);
+    }
+
+    /* Clean Print Styles */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #000 !important;
+      }
+      .topbar, .no-print, .toast-container {
+        display: none !important;
+      }
+      .print-header {
+        display: block !important;
+      }
+      .view-section {
+        padding: 0 !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #ccc !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">H</div>
+          <div class="brand-text">
+            <div class="brand-sub">By Hanadalynkid (@hanadalynkid)</div>
+            <div class="brand-title">Content OS Manajemen Waktu IRT</div>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Navigasi Utama">
+          <button type="button" id="tab-intro" class="nav-tab active-intro" onclick="switchView('intro')">Panduan Mulai</button>
+          <button type="button" id="tab-v1" class="nav-tab" onclick="switchView('v1')">Versi 1: Ramah Rumah</button>
+          <button type="button" id="tab-v2" class="nav-tab" onclick="switchView('v2')">Versi 2: 60 Menit IRT</button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Print Header -->
+    <div class="print-header">
+      <div style="font-size:11px;font-weight:800;color:#FF6B4A;text-transform:uppercase;">By Hanadalynkid (@hanadalynkid)</div>
+      <h1 id="print-title" style="font-size:20px;margin-top:4px;">Content OS Manajemen Waktu IRT</h1>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: PANDUAN MULAI (NO PRICES, NO CHECKOUT, NO WHATSAPP ORDER)    -->
+    <!-- =================================================================== -->
+    <section id="view-intro" class="view-section active">
+      <!-- Welcome Banner -->
+      <div class="card card-peach">
+        <span class="badge badge-mint">Akses Pembeli • By Hanadalynkid</span>
+        <h1 style="font-size:clamp(24px, 4vw, 34px); margin-top:10px;">
+          Selamat datang! Pilih ritme ngonten yang paling ramah dengan keseharian rumahmu.
+        </h1>
+        <p class="mt-1" style="font-size:14.5px; max-width:740px;">
+          Terima kasih sudah bergabung melalui Lynk.id. Aplikasi web ini dirancang khusus untuk ibu rumah tangga (IRT) agar tetap bisa ngonten konsisten dari HP—tanpa jadwal kaku yang bikin <em>burnout</em>. Semua catatan, ceklist, dan Bank Ide tersimpan otomatis secara terpisah di tiap versi.
+        </p>
+        <div class="row-gap mt-2">
+          <button type="button" class="btn btn-mint" onclick="switchView('v1')">Buka Workspace Versi 1</button>
+          <button type="button" class="btn btn-amber" onclick="switchView('v2')">Buka Workspace Versi 2</button>
+        </div>
+      </div>
+
+      <!-- Kuis Pencocokan Ritme (3 Pertanyaan Aktif) -->
+      <div class="card card-berry">
+        <div class="row-between mb-2">
+          <div>
+            <span class="badge badge-berry">Kuis Pencocokan Ritme • 3 Pertanyaan</span>
+            <h2 style="font-size:20px; margin-top:6px;">Minggu Ini Lebih Cocok Pakai Versi 1 atau Versi 2?</h2>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" onclick="resetQuiz()">Ulangi Kuis</button>
+        </div>
+
+        <div id="quiz-container" class="grid-3"></div>
+        <div id="quiz-result" class="quiz-result"></div>
+      </div>
+
+      <!-- Side-by-Side Comparison Cards -->
+      <div class="grid-2">
+        <article class="card card-mint" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="badge badge-mint">Versi 1 • Gentle &amp; Fleksibel</span>
+            <h2 style="font-size:21px; margin-top:8px;">Ritme Ngonten Ramah Rumah</h2>
+            <p class="mt-1 text-sm">
+              Ideal saat jadwal rumah dinamis atau waktu luang hanya hadir 10–20 menit di sela mengurus anak. Fokus pada langkah kecil tanpa tekanan jam.
+            </p>
+            <ul style="margin:14px 0 18px 18px; font-size:13px; color:var(--ink); display:flex; flex-direction:column; gap:6px;">
+              <li>Simpan snapshot &amp; arsip ide <strong>per tanggal</strong></li>
+              <li>Toggle <strong>Mode Hari Sibuk</strong> untuk target super ringan</li>
+              <li>Fase harian &amp; ceklist yang bisa diubah/ditambah sendiri</li>
+              <li>Anti Bingung Topik, Bank Ide Cerita, B-Roll &amp; Refleksi Mingguan</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-mint" style="width:100%;" onclick="switchView('v1')">Buka Workspace Versi 1 →</button>
+        </article>
+
+        <article class="card card-amber" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="badge badge-amber">Versi 2 • Terstruktur &amp; Batching</span>
+            <h2 style="font-size:21px; margin-top:8px;">Sistem 60 Menit Ngonten IRT</h2>
+            <p class="mt-1 text-sm">
+              Ideal saat ingin bekerja rapi dalam satu blok fokus 60 menit: memisahkan waktu riset, produksi di HP, dan publikasi.
+            </p>
+            <ul style="margin:14px 0 18px 18px; font-size:13px; color:var(--ink); display:flex; flex-direction:column; gap:6px;">
+              <li>Simpan snapshot &amp; arsip ide <strong>per tanggal</strong></li>
+              <li><strong>Timer Fokus 20–25–15</strong> (Mulai / Jeda / Reset)</li>
+              <li>Fase Batching Mingguan &amp; Kerangka Naskah 3 Bagian</li>
+              <li>Bank Ide + Content &amp; Conversion Tracker siap pantau</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-amber" style="width:100%;" onclick="switchView('v2')">Buka Workspace Versi 2 →</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: VERSI 1 — RITME NGONTEN RAMAH RUMAH (hanadalynkid_pro_v1)    -->
+    <!-- =================================================================== -->
+    <section id="view-v1" class="view-section">
+      <!-- Date Picker & Archive Bar -->
+      <div class="card card-mint no-print">
+        <div class="date-bar">
+          <div class="date-controls">
+            <span class="badge badge-mint">Tanggal Aktif V1</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="shiftDate('v1', -1)" aria-label="Hari sebelumnya">‹</button>
+            <input type="date" id="v1-date-input" onchange="changeDate('v1', this.value)" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="shiftDate('v1', 1)" aria-label="Hari berikutnya">›</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="goToday('v1')">Hari Ini</button>
+            <span id="v1-date-label" class="text-xs fw-bold" style="color:var(--muted);"></span>
+          </div>
+
+          <div class="row-gap">
+            <button type="button" class="btn btn-mint btn-sm" onclick="saveSnapshot('v1')">💾 Simpan Snapshot Tanggal Ini</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleArchive('v1')">
+              📂 Riwayat &amp; Arsip (<span id="v1-archive-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div id="v1-archive-panel" class="archive-panel">
+          <div class="row-between mb-2">
+            <h3 style="font-size:14px;">Riwayat &amp; Arsip Per Tanggal — Versi 1</h3>
+            <button type="button" class="btn btn-soft btn-sm" onclick="toggleArchive('v1')">Tutup</button>
+          </div>
+          <div id="v1-archive-list" class="grid-3"></div>
+        </div>
+      </div>
+
+      <!-- Workspace Header + Mode Hari Sibuk -->
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <span class="badge badge-mint">Workspace Versi 1 • Key: hanadalynkid_pro_v1</span>
+            <h2 style="font-size:22px; margin-top:6px;">Ritme Ngonten Ramah Rumah</h2>
+            <p class="text-sm mt-1">Atur fase harian dan ceklist sesuai ritme rumahmu. Tidak ada jam kaku.</p>
+          </div>
+          <div class="row-gap no-print">
+            <div class="switch-wrap" role="switch" aria-checked="false" id="v1-busy-switch" tabindex="0" onclick="toggleBusyMode()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBusyMode();}">
+              <div>
+                <div class="text-xs fw-bold" style="color:var(--coral-dark);">Mode Hari Sibuk</div>
+                <div id="v1-busy-desc" class="text-xs" style="color:var(--muted);">Ritme standar</div>
+              </div>
+              <div id="v1-busy-track" class="switch-track"><div class="switch-knob"></div></div>
+            </div>
+            <button type="button" class="btn btn-soft btn-sm" onclick="copySummary('v1')">Salin Ringkasan</button>
+            <button type="button" class="btn btn-coral btn-sm" onclick="printWorkspace('v1')">Cetak / PDF</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="resetWorkspace('v1')">Reset V1</button>
+          </div>
+        </div>
+
+        <!-- Fase Harian & Ceklist -->
+        <div class="row-between mt-3 mb-2">
+          <h3 style="font-size:16px;">Fase Harian &amp; Ceklist (Dapat Diedit)</h3>
+          <button type="button" class="btn btn-outline btn-sm no-print" onclick="resetPhases('v1')">Reset Fase</button>
+        </div>
+        <div id="v1-phases-grid" class="grid-4"></div>
+
+        <form class="row-gap mt-2 no-print" onsubmit="addPhase(event, 'v1')" style="background:var(--butter);padding:10px;border-radius:12px;border:1px solid var(--border);">
+          <input type="text" id="v1-new-phase-title" placeholder="Judul fase baru (misal: Sore Santai)" style="flex:1;min-width:160px;" />
+          <input type="text" id="v1-new-phase-desc" placeholder="Fokus aktivitas singkat..." style="flex:2;min-width:200px;" />
+          <button type="submit" class="btn btn-mint btn-sm">+ Tambah Fase</button>
+        </form>
+      </div>
+
+      <!-- Anti Bingung Topik & B-Roll -->
+      <div class="grid-2">
+        <div class="card card-berry">
+          <div class="row-between mb-2">
+            <div>
+              <span class="badge badge-berry">Anti Bingung Topik</span>
+              <h3 style="font-size:17px; margin-top:4px;">Pemantik Ide Penulis</h3>
+            </div>
+            <select id="v1-prompt-filter" onchange="renderV1Prompts()" style="width:auto;">
+              <option value="ALL">Semua Kategori</option>
+              <option value="Cerita">Cerita</option>
+              <option value="Diskusi">Diskusi</option>
+              <option value="Tips IRT">Tips IRT</option>
+            </select>
+          </div>
+          <div id="v1-prompts-list" class="stack-sm mb-2"></div>
+          <form class="stack-sm no-print" onsubmit="addPrompt('v1', event)" style="padding-top:10px;border-top:1px solid var(--border);">
+            <input type="text" id="v1-prompt-text" placeholder="Tulis pemantik topik baru buatan sendiri..." />
+            <div class="row-gap">
+              <select id="v1-prompt-cat" style="flex:1;">
+                <option value="Cerita">Cerita</option>
+                <option value="Diskusi">Diskusi</option>
+                <option value="Tips IRT">Tips IRT</option>
+              </select>
+              <button type="submit" class="btn btn-berry btn-sm">+ Tambah Topik</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card card-mint">
+          <div class="row-between mb-2">
+            <div>
+              <span class="badge badge-mint">Visual Rumah</span>
+              <h3 style="font-size:17px; margin-top:4px;">B-Roll Checklist &amp; Refleksi Mingguan</h3>
+            </div>
+            <span id="v1-broll-count" class="badge badge-mint">0/0</span>
+          </div>
+          <div id="v1-broll-list" class="stack-sm mb-2"></div>
+          <form class="row-gap no-print mb-2" onsubmit="addBroll(event)">
+            <input type="text" id="v1-broll-input" placeholder="Tambah ide klip B-roll rumah..." style="flex:1;" />
+            <button type="submit" class="btn btn-mint btn-sm">+ Tambah</button>
+          </form>
+
+          <div style="padding-top:12px;border-top:1px solid var(--border);">
+            <label class="field-label" for="v1-reflection">Refleksi Mingguan Ringkas</label>
+            <textarea id="v1-reflection" placeholder="Apa hal kecil yang berhasil minggu ini? Bagian mana yang ingin dibuat lebih ringan?" oninput="updateReflection(this.value)"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bank Ide Cerita (Versi 1) -->
+      <div class="card card-amber">
+        <div class="row-between mb-2">
+          <div>
+            <span class="badge badge-amber">Bank Ide Cerita • Versi 1</span>
+            <h3 style="font-size:18px; margin-top:4px;">Bank Ide &amp; Pertanyaan Pemantik</h3>
+          </div>
+          <div class="row-gap">
+            <select id="v1-idea-status-filter" onchange="renderIdeaBank('v1')" style="width:auto;">
+              <option value="ALL">Semua Status</option>
+              <option value="READY">Siap Pakai</option>
+              <option value="USED">Sudah Terpakai</option>
+            </select>
+            <input type="text" id="v1-idea-search" placeholder="Cari kategori/judul..." oninput="renderIdeaBank('v1')" style="width:160px;" />
+          </div>
+        </div>
+
+        <form class="row-gap mb-2 no-print" onsubmit="addIdea('v1', event)" style="background:var(--butter);padding:12px;border-radius:12px;border:1px solid var(--border);">
+          <input type="text" id="v1-idea-title" placeholder="Judul ide cerita..." style="flex:2;min-width:170px;" />
+          <input type="text" id="v1-idea-cat" placeholder="Kategori (misal: Ritme Rumah)" style="flex:1;min-width:130px;" />
+          <input type="text" id="v1-idea-hook" placeholder="Hook / kalimat pembuka..." style="flex:2;min-width:170px;" />
+          <button type="submit" class="btn btn-coral btn-sm">+ Tambah Ide</button>
+        </form>
+
+        <div id="v1-idea-list" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: VERSI 2 — SISTEM 60 MENIT IRT (hanadalynkid_pro_v2)          -->
+    <!-- =================================================================== -->
+    <section id="view-v2" class="view-section">
+      <!-- Date Picker & Archive Bar -->
+      <div class="card card-amber no-print">
+        <div class="date-bar">
+          <div class="date-controls">
+            <span class="badge badge-amber">Tanggal Aktif V2</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="shiftDate('v2', -1)" aria-label="Hari sebelumnya">‹</button>
+            <input type="date" id="v2-date-input" onchange="changeDate('v2', this.value)" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="shiftDate('v2', 1)" aria-label="Hari berikutnya">›</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="goToday('v2')">Hari Ini</button>
+            <span id="v2-date-label" class="text-xs fw-bold" style="color:var(--muted);"></span>
+          </div>
+
+          <div class="row-gap">
+            <button type="button" class="btn btn-amber btn-sm" onclick="saveSnapshot('v2')">💾 Simpan Snapshot Tanggal Ini</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleArchive('v2')">
+              📂 Riwayat &amp; Arsip (<span id="v2-archive-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div id="v2-archive-panel" class="archive-panel">
+          <div class="row-between mb-2">
+            <h3 style="font-size:14px;">Riwayat &amp; Arsip Per Tanggal — Versi 2</h3>
+            <button type="button" class="btn btn-soft btn-sm" onclick="toggleArchive('v2')">Tutup</button>
+          </div>
+          <div id="v2-archive-list" class="grid-3"></div>
+        </div>
+      </div>
+
+      <!-- Workspace Header + Timer 20-25-15 -->
+      <div class="card">
+        <div class="row-between mb-2">
+          <div>
+            <span class="badge badge-amber">Workspace Versi 2 • Key: hanadalynkid_pro_v2</span>
+            <h2 style="font-size:22px; margin-top:6px;">Sistem 60 Menit Ngonten IRT</h2>
+            <p class="text-sm mt-1">Bekerja fokus dalam 3 blok waktu: 20 menit Riset, 25 menit Produksi, 15 menit Jadwal.</p>
+          </div>
+          <div class="row-gap no-print">
+            <button type="button" class="btn btn-soft btn-sm" onclick="copySummary('v2')">Salin Ringkasan</button>
+            <button type="button" class="btn btn-coral btn-sm" onclick="printWorkspace('v2')">Cetak / PDF</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="resetWorkspace('v2')">Reset V2</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:center;">
+          <div class="timer-box">
+            <div class="timer-presets no-print">
+              <button type="button" id="preset-20" class="btn btn-coral btn-sm" onclick="setTimerPreset('research', 20)">20 mnt Riset</button>
+              <button type="button" id="preset-25" class="btn btn-outline btn-sm" onclick="setTimerPreset('production', 25)">25 mnt Produksi</button>
+              <button type="button" id="preset-15" class="btn btn-outline btn-sm" onclick="setTimerPreset('schedule', 15)">15 mnt Jadwal</button>
+            </div>
+            <div id="v2-timer-display" class="timer-display">20:00</div>
+            <p id="v2-timer-note" class="text-xs mb-2">Fokus cari 1 masalah audiens &amp; tulis hook pembuka.</p>
+            <div class="row-gap no-print" style="justify-content:center;">
+              <button type="button" id="v2-timer-toggle" class="btn btn-coral" onclick="toggleTimer()">Mulai Timer</button>
+              <button type="button" class="btn btn-outline" onclick="resetTimer()">Reset</button>
+            </div>
+          </div>
+
+          <div class="stack-sm">
+            <div class="phase-card">
+              <span class="badge badge-coral">Blok 1 • 20 Menit</span>
+              <h4>Riset &amp; Hook</h4>
+              <p class="text-xs">Kumpulkan pertanyaan audiens dan tentukan kalimat pembuka 3 detik.</p>
+            </div>
+            <div class="phase-card">
+              <span class="badge badge-amber">Blok 2 • 25 Menit</span>
+              <h4>Produksi HP</h4>
+              <p class="text-xs">Rekam klip pendek atau rakit slide Canva tanpa edit berlebihan.</p>
+            </div>
+            <div class="phase-card">
+              <span class="badge badge-mint">Blok 3 • 15 Menit</span>
+              <h4>Jadwal &amp; Interaksi</h4>
+              <p class="text-xs">Unggah/jadwalkan konten, lalu balas komentar atau DM yang masuk.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fase Batching & Kerangka Naskah 3 Bagian -->
+      <div class="grid-2">
+        <div class="card card-mint">
+          <div class="row-between mb-2">
+            <div>
+              <span class="badge badge-mint">Batching Mingguan</span>
+              <h3 style="font-size:17px; margin-top:4px;">Fase &amp; Ceklist (Dapat Diedit)</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm no-print" onclick="resetPhases('v2')">Reset Fase</button>
+          </div>
+          <div id="v2-phases-grid" class="stack-sm mb-2"></div>
+          <form class="row-gap no-print" onsubmit="addPhase(event, 'v2')">
+            <input type="text" id="v2-new-phase-title" placeholder="Nama fase batching baru..." style="flex:1;" />
+            <input type="text" id="v2-new-phase-desc" placeholder="Deskripsi singkat..." style="flex:1;" />
+            <button type="submit" class="btn btn-mint btn-sm">+ Fase</button>
+          </form>
+        </div>
+
+        <div class="card card-coral">
+          <div class="row-between mb-2">
+            <div>
+              <span class="badge badge-coral">Draf Cepat</span>
+              <h3 style="font-size:17px; margin-top:4px;">Kerangka Naskah 3 Bagian</h3>
+            </div>
+            <button type="button" class="btn btn-coral btn-sm no-print" onclick="copyScript()">Salin Naskah</button>
+          </div>
+          <div class="stack-sm">
+            <div>
+              <label class="field-label" for="v2-script-hook">1. Hook (Kalimat Pembuka)</label>
+              <textarea id="v2-script-hook" placeholder="Contoh: Bukan malas ngonten, tapi belum punya alur 60 menit..." oninput="updateScript('hook', this.value)"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="v2-script-body">2. Isi (2–3 Poin Inti)</label>
+              <textarea id="v2-script-body" placeholder="Tulis poin praktis yang mudah langsung diterapkan..." oninput="updateScript('body', this.value)"></textarea>
+            </div>
+            <div>
+              <label class="field-label" for="v2-script-cta">3. CTA (Ajakan Diskusi / Arahkan ke Bio)</label>
+              <textarea id="v2-script-cta" placeholder="Contoh: Simpan dulu biar nggak lupa, atau cek panduannya di bio..." oninput="updateScript('cta', this.value)"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Anti Bingung Topik V2 -->
+      <div class="card card-berry">
+        <div class="row-between mb-2">
+          <div>
+            <span class="badge badge-berry">Anti Bingung Topik • V2</span>
+            <h3 style="font-size:17px; margin-top:4px;">Sudut Pandang &amp; Pemantik Konten Batching</h3>
+          </div>
+          <select id="v2-prompt-filter" onchange="renderV2Prompts()" style="width:auto;">
+            <option value="ALL">Semua Kategori</option>
+            <option value="Edukasi">Edukasi</option>
+            <option value="Problem-Solusi">Problem-Solusi</option>
+            <option value="Soft Selling">Soft Selling</option>
+          </select>
+        </div>
+        <div id="v2-prompts-list" class="stack-sm mb-2"></div>
+        <form class="row-gap no-print" onsubmit="addPrompt('v2', event)">
+          <input type="text" id="v2-prompt-text" placeholder="Tambah pemantik topik baru..." style="flex:2;min-width:180px;" />
+          <select id="v2-prompt-cat" style="flex:1;min-width:130px;">
+            <option value="Edukasi">Edukasi</option>
+            <option value="Problem-Solusi">Problem-Solusi</option>
+            <option value="Soft Selling">Soft Selling</option>
+          </select>
+          <button type="submit" class="btn btn-berry btn-sm">+ Tambah Topik</button>
+        </form>
+      </div>
+
+      <!-- Bank Ide V2 -->
+      <div class="card card-amber">
+        <div class="row-between mb-2">
+          <div>
+            <span class="badge badge-amber">Bank Ide Batching • Versi 2</span>
+            <h3 style="font-size:18px; margin-top:4px;">Bank Ide &amp; Kerangka Konten</h3>
+          </div>
+          <div class="row-gap">
+            <select id="v2-idea-status-filter" onchange="renderIdeaBank('v2')" style="width:auto;">
+              <option value="ALL">Semua Status</option>
+              <option value="READY">Siap Pakai</option>
+              <option value="USED">Sudah Terpakai</option>
+            </select>
+            <input type="text" id="v2-idea-search" placeholder="Cari kategori/judul..." oninput="renderIdeaBank('v2')" style="width:160px;" />
+          </div>
+        </div>
+
+        <form class="row-gap mb-2 no-print" onsubmit="addIdea('v2', event)" style="background:var(--butter);padding:12px;border-radius:12px;border:1px solid var(--border);">
+          <input type="text" id="v2-idea-title" placeholder="Judul topik batching..." style="flex:2;min-width:170px;" />
+          <input type="text" id="v2-idea-cat" placeholder="Kategori (misal: Batching)" style="flex:1;min-width:130px;" />
+          <input type="text" id="v2-idea-hook" placeholder="Hook pembuka..." style="flex:2;min-width:170px;" />
+          <button type="submit" class="btn btn-coral btn-sm">+ Tambah Ide</button>
+        </form>
+
+        <div id="v2-idea-list" class="grid-2"></div>
+      </div>
+
+      <!-- Content & Conversion Tracker -->
+      <div class="card card-mint">
+        <div class="row-between mb-2">
+          <div>
+            <span class="badge badge-mint">Pelacak Publikasi</span>
+            <h3 style="font-size:18px; margin-top:4px;">Content &amp; Conversion Tracker</h3>
+          </div>
+          <button type="button" class="btn btn-mint btn-sm no-print" onclick="addTrackerRow()">+ Tambah Baris</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Judul / Topik Konten</th>
+                <th>Platform</th>
+                <th>Catatan Respons / Klik</th>
+                <th class="no-print">Hapus</th>
+              </tr>
+            </thead>
+            <tbody id="v2-tracker-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer no-print">
+    <strong>By Hanadalynkid (@hanadalynkid)</strong> • Content OS Manajemen Waktu Khusus IRT • Tersimpan otomatis di peramban
+  </footer>
+
+  <script>
+    // =========================================================================
+    // STORAGE KEYS (ISOLATED PER VERSION) & SAFE LOCALSTORAGE HELPERS
+    // =========================================================================
+    var KEY_V1 = 'hanadalynkid_pro_v1';
+    var KEY_V2 = 'hanadalynkid_pro_v2';
+    var KEY_VIEW = 'hanadalynkid_pro_active_view';
+
+    function safeGet(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSet(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {
+        // Mode privasi ketat: aplikasi tetap berjalan di memori tanpa crash
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getTodayISO() {
+      var d = new Date();
+      var y = d.getFullYear();
+      var m = String(d.getMonth() + 1).padStart(2, '0');
+      var day = String(d.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + day;
+    }
+
+    function formatDateID(iso) {
+      if (!iso) return '';
+      var p = iso.split('-');
+      if (p.length !== 3) return iso;
+      var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+      var hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      var bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+      return hari[d.getDay()] + ', ' + d.getDate() + ' ' + bulan[d.getMonth()] + ' ' + d.getFullYear();
+    }
+
+    function showToast(msg) {
+      var c = document.getElementById('toast-container');
+      if (!c) return;
+      var el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(function () {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.2s ease';
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 220);
+      }, 2400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () {
+          showToast(successMsg);
+        }).catch(function () {
+          fallbackCopy(text, successMsg);
+        });
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Tidak bisa menyalin otomatis di perangkat ini.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // DEFAULT DATA GENERATORS
+    // =========================================================================
+    function createDefaultV1() {
+      return {
+        activeDate: getTodayISO(),
+        archivesByDate: {},
+        busyMode: false,
+        phases: [
+          {
+            id: 'v1_p1',
+            title: 'Pagi Bergerak',
+            desc: 'Catat 1 ide singkat dari rutinitas pagi.',
+            busyDesc: 'Cukup simpan 1 catatan suara 20 detik.',
+            checks: [
+              { id: 'c1', text: 'Catat 1 ide keseharian', done: false },
+              { id: 'c2', text: 'Pilih 1 fokus ringan', done: false }
+            ]
+          },
+          {
+            id: 'v1_p2',
+            title: 'Jeda Siang',
+            desc: 'Ambil 2 klip B-roll saat rumah lebih tenang.',
+            busyDesc: 'Pakai stok video lama di galeri.',
+            checks: [
+              { id: 'c3', text: 'Rekam 2 klip B-roll pendek', done: false }
+            ]
+          },
+          {
+            id: 'v1_p3',
+            title: 'Sore Santai',
+            desc: 'Tulis caption cerita hangat pakai bahasa harian.',
+            busyDesc: 'Unggah 1 Story ringan.',
+            checks: [
+              { id: 'c4', text: 'Tulis 1 kalimat pembuka akrab', done: false }
+            ]
+          },
+          {
+            id: 'v1_p4',
+            title: 'Malam Tenang',
+            desc: 'Jadwalkan konten esok & balas komentar/DM.',
+            busyDesc: 'Balas 2 komentar utama lalu istirahat.',
+            checks: [
+              { id: 'c5', text: 'Jadwalkan & balas interaksi', done: false }
+            ]
+          }
+        ],
+        prompts: [
+          { id: 'pr1', category: 'Cerita', text: 'Kebiasaan kecil di rumah yang dulu bikin kewalahan, kini terasa jauh lebih ringan.', used: false },
+          { id: 'pr2', category: 'Diskusi', text: 'Di jam berapa energi paling cepat habis di rumah—pagi, siang, atau sore?', used: false },
+          { id: 'pr3', category: 'Tips IRT', text: 'Cara memanfaatkan 15 menit tenang agar tetap punya progres tanpa kejar-kejaran waktu.', used: false }
+        ],
+        brolls: [
+          { id: 'b1', text: 'Menulis daftar prioritas di buku catatan', done: false },
+          { id: 'b2', text: 'Menyeduh minuman hangat di pagi hari', done: false },
+          { id: 'b3', text: 'Membuka catatan ide di HP', done: false }
+        ],
+        reflection: '',
+        ideaBank: [
+          { id: 'ib1', title: '15 Menit Beres-Beres Sudut Paling Bikin Pusing', category: 'Ritme Rumah', hook: 'Bukan rumah harus rapi 24 jam, cukup 15 menit di sudut yang paling bikin pusing.', used: false },
+          { id: 'ib2', title: 'Saat Rencana Konten Berantakan Hari Ini', category: 'Cerita IRT', hook: 'Hari ini draf belum tersentuh sama sekali—begini cara menatanya lagi besok.', used: false }
+        ]
+      };
+    }
+
+    function createDefaultV2() {
+      return {
+        activeDate: getTodayISO(),
+        archivesByDate: {},
+        phases: [
+          {
+            id: 'v2_p1',
+            title: 'Senin • Riset & Kerangka',
+            desc: 'Kumpulkan pertanyaan audiens & tulis hook.',
+            checks: [
+              { id: 'v2c1', text: 'Siapkan 3 topik utama minggu ini', done: false },
+              { id: 'v2c2', text: 'Tulis hook pembuka tiap topik', done: false }
+            ]
+          },
+          {
+            id: 'v2_p2',
+            title: 'Selasa–Rabu • Batching HP',
+            desc: 'Rekam B-roll sekaligus & susun slide/video.',
+            checks: [
+              { id: 'v2c3', text: 'Selesaikan 2 draf konten siap unggah', done: false }
+            ]
+          },
+          {
+            id: 'v2_p3',
+            title: 'Kamis–Minggu • Publikasi',
+            desc: 'Unggah terjadwal, balas DM, & catat hasil.',
+            checks: [
+              { id: 'v2c4', text: 'Perbarui Content Tracker', done: false }
+            ]
+          }
+        ],
+        script: { hook: '', body: '', cta: '' },
+        prompts: [
+          { id: 'p2_1', category: 'Edukasi', text: 'Mengapa memisahkan hari riset dan hari produksi menghemat waktu hingga 2x lipat.', used: false },
+          { id: 'p2_2', category: 'Problem-Solusi', text: 'Bukan tidak sempat ngonten, tapi mencampur mikir ide, edit, dan balas DM sekaligus.', used: false },
+          { id: 'p2_3', category: 'Soft Selling', text: 'Intip alur 60 menit yang membantu saya tetap konsisten di sela urusan rumah.', used: false }
+        ],
+        ideaBank: [
+          { id: 'ib2_1', title: 'Formula 20-25-15 Biar Ngonten Tidak Molor', category: 'Batching', hook: 'Satu jam sehari cukup kalau dibagi menjadi 3 blok fokus yang jelas.', used: false },
+          { id: 'ib2_2', title: 'Menyicil 5 Kerangka Konten di Hari Senin', category: 'Sistem', hook: 'Ngonten terasa berat karena sering mikir topik mendadak di jam mau posting.', used: false }
+        ],
+        tracker: [
+          { id: 't1', status: 'Draf', title: 'Ritme 15 Menit Ngonten di Sela Rutinitas', platform: 'Instagram Reels', notes: 'Pantau simpanan & komentar' },
+          { id: 't2', status: 'Terbit', title: 'Sistem 60 Menit Batching IRT', platform: 'Carousel / Threads', notes: 'Cek klik menuju Lynk.id' }
+        ]
+      };
+    }
+
+    function loadState(key, fallbackFn) {
+      var raw = safeGet(key);
+      if (!raw) return fallbackFn();
+      try {
+        var parsed = JSON.parse(raw);
+        var def = fallbackFn();
+        return Object.assign({}, def, parsed);
+      } catch (e) {
+        return fallbackFn();
+      }
+    }
+
+    var stateV1 = loadState(KEY_V1, createDefaultV1);
+    var stateV2 = loadState(KEY_V2, createDefaultV2);
+
+    function saveV1() { safeSet(KEY_V1, JSON.stringify(stateV1)); }
+    function saveV2() { safeSet(KEY_V2, JSON.stringify(stateV2)); }
+
+    function getState(ver) { return ver === 'v1' ? stateV1 : stateV2; }
+    function persist(ver) { if (ver === 'v1') saveV1(); else saveV2(); }
+
+    // =========================================================================
+    // NAVIGATION
+    // =========================================================================
+    function switchView(view) {
+      var views = ['intro', 'v1', 'v2'];
+      for (var i = 0; i < views.length; i++) {
+        var v = views[i];
+        var sec = document.getElementById('view-' + v);
+        var tab = document.getElementById('tab-' + v);
+        if (sec) sec.className = 'view-section' + (v === view ? ' active' : '');
+        if (tab) {
+          tab.className = 'nav-tab' + (v === view ? ' active-' + v : '');
+        }
+      }
+      safeSet(KEY_VIEW, view);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function printWorkspace(ver) {
+      var t = document.getElementById('print-title');
+      if (t) {
+        t.textContent = ver === 'v1'
+          ? 'Versi 1: Ritme Ngonten Ramah Rumah — ' + formatDateID(stateV1.activeDate)
+          : 'Versi 2: Sistem 60 Menit Ngonten IRT — ' + formatDateID(stateV2.activeDate);
+      }
+      window.print();
+    }
+
+    // =========================================================================
+    // QUIZ PENCOCOKAN RITME (3 PERTANYAAN AKTIF)
+    // =========================================================================
+    var quizQuestions = [
+      {
+        id: 'q1',
+        title: '1. Waktu luang harian untuk ngonten?',
+        options: [
+          { label: 'Dinamis, paling 10–20 menit di sela anak', score: 'v1' },
+          { label: 'Punya 1 jam tenang yang cukup pasti', score: 'v2' },
+          { label: 'Campuran: kadang sibuk, kadang longgar', score: 'both' }
+        ]
+      },
+      {
+        id: 'q2',
+        title: '2. Kondisi jadwal rumah minggu ini?',
+        options: [
+          { label: 'Sering tidak terduga / banyak distraksi', score: 'v1' },
+          { label: 'Cukup terpola dan bisa dijadwalkan', score: 'v2' },
+          { label: 'Berubah-ubah tergantung hari', score: 'both' }
+        ]
+      },
+      {
+        id: 'q3',
+        title: '3. Gaya ngonten yang paling nyaman?',
+        options: [
+          { label: 'Santai, cerita keseharian & ringan', score: 'v1' },
+          { label: 'Batching terstruktur & pakai timer fokus', score: 'v2' },
+          { label: 'Fleksibel memakai keduanya sesuai mood', score: 'both' }
+        ]
+      }
+    ];
+
+    var quizAnswers = { q1: 'v1', q2: 'v1', q3: 'both' };
+
+    function selectQuizOption(qId, score) {
+      quizAnswers[qId] = score;
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizAnswers = { q1: null, q2: null, q3: null };
+      renderQuiz();
+      showToast('Kuis direset. Silakan pilih jawabanmu.');
+    }
+
+    function renderQuiz() {
+      var c = document.getElementById('quiz-container');
+      var res = document.getElementById('quiz-result');
+      if (!c || !res) return;
+
+      var html = '';
+      for (var i = 0; i < quizQuestions.length; i++) {
+        var q = quizQuestions[i];
+        html += '<div class="phase-card">';
+        html += '<div class="text-xs fw-bold">' + escapeHtml(q.title) + '</div>';
+        for (var j = 0; j < q.options.length; j++) {
+          var opt = q.options[j];
+          var isSel = quizAnswers[q.id] === opt.score;
+          html += '<button type="button" class="quiz-option' + (isSel ? ' selected' : '') + '" onclick="selectQuizOption(\'' + q.id + '\',\'' + opt.score + '\')">' + escapeHtml(opt.label) + '</button>';
+        }
+        html += '</div>';
+      }
+      c.innerHTML = html;
+
+      var v1Score = 0, v2Score = 0;
+      var keys = ['q1', 'q2', 'q3'];
+      var answered = 0;
+      for (var k = 0; k < keys.length; k++) {
+        var a = quizAnswers[keys[k]];
+        if (a) answered++;
+        if (a === 'v1') v1Score += 2;
+        else if (a === 'v2') v2Score += 2;
+        else if (a === 'both') { v1Score += 1; v2Score += 1; }
+      }
+
+      if (answered === 0) {
+        res.innerHTML = '<div><div class="badge badge-berry">Belum Dipilih</div><h3 style="font-size:17px;margin-top:4px;">Ketuk salah satu pilihan di atas untuk melihat rekomendasi minggu ini.</h3></div>';
+        return;
+      }
+
+      if (v1Score > v2Score) {
+        res.innerHTML =
+          '<div><span class="badge badge-mint">Rekomendasi Minggu Ini: Versi 1</span>' +
+          '<h3 style="font-size:18px;margin-top:4px;">Ritme Ngonten Ramah Rumah (Gentle &amp; Fleksibel)</h3>' +
+          '<p class="text-xs mt-1">Paling pas untuk menjaga konsistensi tanpa tekanan jam kaku saat jadwal rumah sedang padat.</p></div>' +
+          '<button type="button" class="btn btn-mint" onclick="switchView(\'v1\')">Buka Workspace Versi 1 →</button>';
+      } else if (v2Score > v1Score) {
+        res.innerHTML =
+          '<div><span class="badge badge-amber">Rekomendasi Minggu Ini: Versi 2</span>' +
+          '<h3 style="font-size:18px;margin-top:4px;">Sistem 60 Menit Ngonten IRT (Terstruktur &amp; Batching)</h3>' +
+          '<p class="text-xs mt-1">Paling pas untuk memaksimalkan blok 1 jam fokus dengan timer 20–25–15 dan kerangka naskah.</p></div>' +
+          '<button type="button" class="btn btn-amber" onclick="switchView(\'v2\')">Buka Workspace Versi 2 →</button>';
+      } else {
+        res.innerHTML =
+          '<div><span class="badge badge-coral">Rekomendasi Minggu Ini: Kombinasi V1 + V2</span>' +
+          '<h3 style="font-size:18px;margin-top:4px;">Pakai Keduanya Secara Bergantian</h3>' +
+          '<p class="text-xs mt-1">Gunakan Versi 1 di hari sibuk, dan beralih ke Versi 2 saat punya waktu tenang untuk menyicil batching.</p></div>' +
+          '<div class="row-gap">' +
+            '<button type="button" class="btn btn-mint btn-sm" onclick="switchView(\'v1\')">Buka V1</button>' +
+            '<button type="button" class="btn btn-amber btn-sm" onclick="switchView(\'v2\')">Buka V2</button>' +
+          '</div>';
+      }
+    }
+
+    // =========================================================================
+    // DATE PICKER & ARCHIVES PER TANGGAL (ISOLATED PER VERSION)
+    // =========================================================================
+    function buildSnapshot(ver) {
+      var st = getState(ver);
+      return JSON.parse(JSON.stringify({
+        savedAt: new Date().toISOString(),
+        data: ver === 'v1'
+          ? {
+              busyMode: st.busyMode,
+              phases: st.phases,
+              prompts: st.prompts,
+              brolls: st.brolls,
+              reflection: st.reflection,
+              ideaBank: st.ideaBank
+            }
+          : {
+              phases: st.phases,
+              script: st.script,
+              prompts: st.prompts,
+              ideaBank: st.ideaBank,
+              tracker: st.tracker
+            }
+      }));
+    }
+
+    function saveSnapshot(ver, silent) {
+      var st = getState(ver);
+      var key = st.activeDate || getTodayISO();
+      st.activeDate = key;
+      if (!st.archivesByDate) st.archivesByDate = {};
+      st.archivesByDate[key] = buildSnapshot(ver);
+      persist(ver);
+      renderDateBar(ver);
+      if (!silent) showToast('Snapshot ' + ver.toUpperCase() + ' tersimpan untuk ' + formatDateID(key) + '!');
+    }
+
+    function loadSnapshot(ver, dateKey) {
+      var st = getState(ver);
+      st.activeDate = dateKey;
+      var snap = st.archivesByDate && st.archivesByDate[dateKey];
+      if (snap && snap.data) {
+        var d = JSON.parse(JSON.stringify(snap.data));
+        Object.keys(d).forEach(function (k) { st[k] = d[k]; });
+        persist(ver);
+        if (ver === 'v1') renderV1(); else renderV2();
+        showToast('Arsip ' + formatDateID(dateKey) + ' dimuat.');
+      } else {
+        persist(ver);
+        renderDateBar(ver);
+        showToast('Beralih ke ' + formatDateID(dateKey));
+      }
+    }
+
+    function changeDate(ver, newDate) {
+      if (!newDate) return;
+      saveSnapshot(ver, true);
+      loadSnapshot(ver, newDate);
+    }
+
+    function shiftDate(ver, delta) {
+      var st = getState(ver);
+      var curr = st.activeDate || getTodayISO();
+      var p = curr.split('-');
+      var dt = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + delta);
+      var iso = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+      changeDate(ver, iso);
+    }
+
+    function goToday(ver) {
+      changeDate(ver, getTodayISO());
+    }
+
+    function toggleArchive(ver) {
+      var panel = document.getElementById(ver + '-archive-panel');
+      if (!panel) return;
+      panel.classList.toggle('open');
+      renderDateBar(ver);
+    }
+
+    function deleteArchive(ver, dateKey) {
+      var st = getState(ver);
+      if (st.archivesByDate && st.archivesByDate[dateKey]) {
+        delete st.archivesByDate[dateKey];
+        persist(ver);
+        renderDateBar(ver);
+        showToast('Arsip tanggal ' + formatDateID(dateKey) + ' dihapus.');
+      }
+    }
+
+    function copyArchive(ver, dateKey) {
+      var st = getState(ver);
+      var snap = st.archivesByDate && st.archivesByDate[dateKey];
+      if (!snap || !snap.data) return;
+      var ideas = (snap.data.ideaBank || []).map(function (it) {
+        return '- [' + (it.used ? 'Terpakai' : 'Siap') + '] ' + it.title + (it.hook ? ' | Hook: ' + it.hook : '');
+      }).join('\n');
+      copyText('ARSIP ' + ver.toUpperCase() + ' (' + formatDateID(dateKey) + ') — By Hanadalynkid\n\nBANK IDE:\n' + (ideas || '-'), 'Ringkasan arsip disalin!');
+    }
+
+    function renderDateBar(ver) {
+      var st = getState(ver);
+      var activeDate = st.activeDate || getTodayISO();
+      st.activeDate = activeDate;
+
+      var input = document.getElementById(ver + '-date-input');
+      var label = document.getElementById(ver + '-date-label');
+      var count = document.getElementById(ver + '-archive-count');
+      var list = document.getElementById(ver + '-archive-list');
+
+      if (input) input.value = activeDate;
+      if (label) label.textContent = formatDateID(activeDate);
+
+      var archives = st.archivesByDate || {};
+      var keys = Object.keys(archives).sort().reverse();
+      if (count) count.textContent = String(keys.length);
+      if (!list) return;
+
+      if (keys.length === 0) {
+        list.innerHTML = '<div style="grid-column:1/-1;font-size:12px;color:var(--muted);padding:10px;background:var(--butter);border-radius:10px;border:1px solid var(--border);text-align:center;">Belum ada snapshot tersimpan. Klik <strong>Simpan Snapshot Tanggal Ini</strong> agar ide hari ini bisa dilihat kembali.</div>';
+        return;
+      }
+
+      var html = '';
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var d = archives[k] && archives[k].data ? archives[k].data : {};
+        var ideaLen = (d.ideaBank || []).length;
+        var isCurr = k === activeDate;
+        html +=
+          '<div class="archive-card' + (isCurr ? ' current' : '') + '">' +
+            '<div class="row-between">' +
+              '<strong style="font-size:12.5px;">' + escapeHtml(formatDateID(k)) + '</strong>' +
+              (isCurr ? '<span class="badge badge-coral">Aktif</span>' : '') +
+            '</div>' +
+            '<div class="text-xs" style="color:var(--muted);">' + ideaLen + ' ide tersimpan</div>' +
+            '<div class="row-gap mt-1">' +
+              '<button type="button" class="btn btn-mint btn-sm" onclick="loadSnapshot(\'' + ver + '\',\'' + k + '\')">Buka</button>' +
+              '<button type="button" class="btn btn-outline btn-sm" onclick="copyArchive(\'' + ver + '\',\'' + k + '\')">Salin</button>' +
+              '<button type="button" class="btn btn-danger btn-sm" onclick="deleteArchive(\'' + ver + '\',\'' + k + '\')">Hapus</button>' +
+            '</div>' +
+          '</div>';
+      }
+      list.innerHTML = html;
+    }
+
+    // =========================================================================
+    // SHARED: PHASES, PROMPTS, IDEA BANK
+    // =========================================================================
+    function renderPhases(ver) {
+      var st = getState(ver);
+      var grid = document.getElementById(ver + '-phases-grid');
+      if (!grid) return;
+
+      var html = '';
+      for (var i = 0; i < st.phases.length; i++) {
+        var p = st.phases[i];
+        var descText = (ver === 'v1' && st.busyMode && p.busyDesc) ? p.busyDesc : p.desc;
+        html += '<div class="phase-card">';
+        html += '<div class="row-between"><input type="text" value="' + escapeHtml(p.title) + '" oninput="updatePhaseTitle(\'' + ver + '\',\'' + p.id + '\',this.value)" style="font-weight:800;font-size:12.5px;padding:5px 8px;flex:1;" />' +
+          '<button type="button" class="btn btn-danger btn-sm no-print" onclick="deletePhase(\'' + ver + '\',\'' + p.id + '\')" aria-label="Hapus fase">×</button></div>';
+        html += '<textarea oninput="updatePhaseDesc(\'' + ver + '\',\'' + p.id + '\',this.value)" style="min-height:46px;font-size:12px;padding:6px 8px;">' + escapeHtml(descText) + '</textarea>';
+        for (var j = 0; j < (p.checks || []).length; j++) {
+          var ch = p.checks[j];
+          html += '<label class="check-row' + (ch.done ? ' done' : '') + '">' +
+            '<input type="checkbox" ' + (ch.done ? 'checked' : '') + ' onchange="togglePhaseCheck(\'' + ver + '\',\'' + p.id + '\',\'' + ch.id + '\')" />' +
+            '<span>' + escapeHtml(ch.text) + '</span></label>';
+        }
+        html += '</div>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function updatePhaseTitle(ver, id, val) {
+      var st = getState(ver);
+      for (var i = 0; i < st.phases.length; i++) if (st.phases[i].id === id) st.phases[i].title = val;
+      persist(ver);
+    }
+
+    function updatePhaseDesc(ver, id, val) {
+      var st = getState(ver);
+      for (var i = 0; i < st.phases.length; i++) {
+        if (st.phases[i].id === id) {
+          if (ver === 'v1' && st.busyMode) st.phases[i].busyDesc = val;
+          else st.phases[i].desc = val;
+        }
+      }
+      persist(ver);
+    }
+
+    function togglePhaseCheck(ver, pId, cId) {
+      var st = getState(ver);
+      for (var i = 0; i < st.phases.length; i++) {
+        if (st.phases[i].id === pId) {
+          for (var j = 0; j < st.phases[i].checks.length; j++) {
+            if (st.phases[i].checks[j].id === cId) st.phases[i].checks[j].done = !st.phases[i].checks[j].done;
+          }
+        }
+      }
+      persist(ver);
+      renderPhases(ver);
+    }
+
+    function addPhase(e, ver) {
+      e.preventDefault();
+      var t = document.getElementById(ver + '-new-phase-title');
+      var d = document.getElementById(ver + '-new-phase-desc');
+      if (!t || !t.value.trim()) return showToast('Tulis nama fase terlebih dahulu.');
+      var st = getState(ver);
+      st.phases.push({
+        id: ver + '_p_' + Date.now(),
+        title: t.value.trim(),
+        desc: d && d.value.trim() ? d.value.trim() : 'Aktivitas singkat di fase ini.',
+        busyDesc: 'Versi ringan saat hari sibuk.',
+        checks: [{ id: 'chk_' + Date.now(), text: 'Selesaikan langkah utama', done: false }]
+      });
+      t.value = '';
+      if (d) d.value = '';
+      persist(ver);
+      renderPhases(ver);
+      showToast('Fase baru berhasil ditambahkan!');
+    }
+
+    function deletePhase(ver, id) {
+      var st = getState(ver);
+      st.phases = st.phases.filter(function (p) { return p.id !== id; });
+      persist(ver);
+      renderPhases(ver);
+      showToast('Fase dihapus.');
+    }
+
+    function resetPhases(ver) {
+      var st = getState(ver);
+      var def = ver === 'v1' ? createDefaultV1() : createDefaultV2();
+      st.phases = def.phases;
+      persist(ver);
+      renderPhases(ver);
+      showToast('Fase dikembalikan ke susunan awal.');
+    }
+
+    function renderPrompts(ver) {
+      var st = getState(ver);
+      var filterEl = document.getElementById(ver + '-prompt-filter');
+      var filter = filterEl ? filterEl.value : 'ALL';
+      var list = document.getElementById(ver + '-prompts-list');
+      if (!list) return;
+
+      var items = (st.prompts || []).filter(function (p) { return filter === 'ALL' || p.category === filter; });
+      if (items.length === 0) {
+        list.innerHTML = '<div class="text-xs" style="color:var(--muted);">Belum ada topik di kategori ini.</div>';
+        return;
+      }
+
+      var html = '';
+      for (var i = 0; i < items.length; i++) {
+        var pr = items[i];
+        html += '<div class="phase-card">' +
+          '<div class="row-between">' +
+            '<span class="badge badge-berry">' + escapeHtml(pr.category) + '</span>' +
+            '<div class="row-gap no-print">' +
+              '<button type="button" class="btn btn-outline btn-sm" onclick="togglePromptUsed(\'' + ver + '\',\'' + pr.id + '\')">' + (pr.used ? '✓ Terpakai' : 'Siap') + '</button>' +
+              '<button type="button" class="btn btn-danger btn-sm" onclick="deletePrompt(\'' + ver + '\',\'' + pr.id + '\')">×</button>' +
+            '</div>' +
+          '</div>' +
+          '<textarea oninput="updatePromptText(\'' + ver + '\',\'' + pr.id + '\',this.value)" style="min-height:48px;font-size:12.5px;">' + escapeHtml(pr.text) + '</textarea>' +
+        '</div>';
+      }
+      list.innerHTML = html;
+    }
+
+    function renderV1Prompts() { renderPrompts('v1'); }
+    function renderV2Prompts() { renderPrompts('v2'); }
+
+    function addPrompt(ver, e) {
+      e.preventDefault();
+      var txt = document.getElementById(ver + '-prompt-text');
+      var cat = document.getElementById(ver + '-prompt-cat');
+      if (!txt || !txt.value.trim()) return showToast('Tulis pemantik topik terlebih dahulu.');
+      var st = getState(ver);
+      st.prompts.unshift({
+        id: 'pr_' + Date.now(),
+        category: cat ? cat.value : 'Cerita',
+        text: txt.value.trim(),
+        used: false
+      });
+      txt.value = '';
+      persist(ver);
+      renderPrompts(ver);
+      showToast('Pemantik topik berhasil ditambahkan!');
+    }
+
+    function updatePromptText(ver, id, val) {
+      var st = getState(ver);
+      for (var i = 0; i < st.prompts.length; i++) if (st.prompts[i].id === id) st.prompts[i].text = val;
+      persist(ver);
+    }
+
+    function togglePromptUsed(ver, id) {
+      var st = getState(ver);
+      for (var i = 0; i < st.prompts.length; i++) if (st.prompts[i].id === id) st.prompts[i].used = !st.prompts[i].used;
+      persist(ver);
+      renderPrompts(ver);
+    }
+
+    function deletePrompt(ver, id) {
+      var st = getState(ver);
+      st.prompts = st.prompts.filter(function (p) { return p.id !== id; });
+      persist(ver);
+      renderPrompts(ver);
+      showToast('Topik dihapus.');
+    }
+
+    // Bank Ide
+    function addIdea(ver, e) {
+      e.preventDefault();
+      var t = document.getElementById(ver + '-idea-title');
+      var c = document.getElementById(ver + '-idea-cat');
+      var h = document.getElementById(ver + '-idea-hook');
+      if (!t || !t.value.trim()) return showToast('Tulis judul ide terlebih dahulu.');
+      var st = getState(ver);
+      st.ideaBank.unshift({
+        id: ver + '_ib_' + Date.now(),
+        title: t.value.trim(),
+        category: c && c.value.trim() ? c.value.trim() : 'Ide Penulis',
+        hook: h ? h.value.trim() : '',
+        used: false
+      });
+      t.value = ''; if (c) c.value = ''; if (h) h.value = '';
+      persist(ver);
+      renderIdeaBank(ver);
+      showToast('Ide berhasil ditambahkan ke Bank Ide!');
+    }
+
+    function renderIdeaBank(ver) {
+      var st = getState(ver);
+      var grid = document.getElementById(ver + '-idea-list');
+      if (!grid) return;
+
+      var statusFilter = (document.getElementById(ver + '-idea-status-filter') || {}).value || 'ALL';
+      var q = ((document.getElementById(ver + '-idea-search') || {}).value || '').toLowerCase().trim();
+
+      var items = (st.ideaBank || []).filter(function (it) {
+        if (statusFilter === 'READY' && it.used) return false;
+        if (statusFilter === 'USED' && !it.used) return false;
+        if (q && (it.title + ' ' + it.category + ' ' + it.hook).toLowerCase().indexOf(q) === -1) return false;
+        return true;
+      });
+
+      if (items.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1;font-size:12.5px;color:var(--muted);text-align:center;padding:12px;">Belum ada ide yang cocok dengan filter.</div>';
+        return;
+      }
+
+      var otherLabel = ver === 'v1' ? 'V2' : 'V1';
+      var html = '';
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        html += '<div class="phase-card" style="' + (it.used ? 'opacity:0.82;border-color:rgba(0,168,150,0.45);' : '') + '">' +
+          '<div class="row-between">' +
+            '<span class="badge badge-amber">' + escapeHtml(it.category) + '</span>' +
+            '<label class="row-gap text-xs fw-bold" style="cursor:pointer;">' +
+              '<input type="checkbox" ' + (it.used ? 'checked' : '') + ' onchange="toggleIdeaUsed(\'' + ver + '\',\'' + it.id + '\')" />' +
+              '<span>' + (it.used ? 'Terpakai' : 'Siap') + '</span>' +
+            '</label>' +
+          '</div>' +
+          '<input type="text" value="' + escapeHtml(it.title) + '" oninput="updateIdea(\'' + ver + '\',\'' + it.id + '\',\'title\',this.value)" style="font-weight:800;" />' +
+          '<input type="text" value="' + escapeHtml(it.hook) + '" placeholder="Hook pembuka..." oninput="updateIdea(\'' + ver + '\',\'' + it.id + '\',\'hook\',this.value)" />' +
+          '<div class="row-between no-print">' +
+            '<div class="row-gap">' +
+              (ver === 'v2' ? '<button type="button" class="btn btn-coral btn-sm" onclick="useIdeaInScript(\'' + it.id + '\')">Ke Naskah</button>' : '') +
+              '<button type="button" class="btn btn-soft btn-sm" onclick="duplicateIdea(\'' + ver + '\',\'' + it.id + '\')">Duplikat</button>' +
+              '<button type="button" class="btn btn-mint btn-sm" onclick="copyIdeaToOther(\'' + ver + '\',\'' + it.id + '\')">Salin ke ' + otherLabel + '</button>' +
+            '</div>' +
+            '<button type="button" class="btn btn-danger btn-sm" onclick="deleteIdea(\'' + ver + '\',\'' + it.id + '\')">Hapus</button>' +
+          '</div>' +
+        '</div>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function updateIdea(ver, id, field, val) {
+      var st = getState(ver);
+      for (var i = 0; i < st.ideaBank.length; i++) if (st.ideaBank[i].id === id) st.ideaBank[i][field] = val;
+      persist(ver);
+    }
+
+    function toggleIdeaUsed(ver, id) {
+      var st = getState(ver);
+      for (var i = 0; i < st.ideaBank.length; i++) if (st.ideaBank[i].id === id) st.ideaBank[i].used = !st.ideaBank[i].used;
+      persist(ver);
+      renderIdeaBank(ver);
+    }
+
+    function duplicateIdea(ver, id) {
+      var st = getState(ver);
+      var found = st.ideaBank.find(function (x) { return x.id === id; });
+      if (!found) return;
+      st.ideaBank.unshift({ id: ver + '_dup_' + Date.now(), title: found.title + ' (Salinan)', category: found.category, hook: found.hook, used: false });
+      persist(ver);
+      renderIdeaBank(ver);
+      showToast('Ide diduplikasi!');
+    }
+
+    function copyIdeaToOther(fromVer, id) {
+      var toVer = fromVer === 'v1' ? 'v2' : 'v1';
+      var src = getState(fromVer);
+      var dst = getState(toVer);
+      var found = src.ideaBank.find(function (x) { return x.id === id; });
+      if (!found) return;
+      dst.ideaBank.unshift({ id: toVer + '_copy_' + Date.now(), title: found.title, category: found.category, hook: found.hook, used: false });
+      persist(toVer);
+      renderIdeaBank(toVer);
+      showToast('Ide disalin ke ' + toVer.toUpperCase() + '!');
+    }
+
+    function deleteIdea(ver, id) {
+      var st = getState(ver);
+      st.ideaBank = st.ideaBank.filter(function (x) { return x.id !== id; });
+      persist(ver);
+      renderIdeaBank(ver);
+      showToast('Ide dihapus.');
+    }
+
+    // =========================================================================
+    // VERSI 1 SPECIFIC: BUSY MODE, B-ROLL, REFLECTION
+    // =========================================================================
+    function toggleBusyMode() {
+      stateV1.busyMode = !stateV1.busyMode;
+      saveV1();
+      renderV1Busy();
+      renderPhases('v1');
+      showToast(stateV1.busyMode ? 'Mode Hari Sibuk aktif — fokus langkah ringan saja.' : 'Mode Hari Sibuk dimatikan.');
+    }
+
+    function renderV1Busy() {
+      var sw = document.getElementById('v1-busy-switch');
+      var tr = document.getElementById('v1-busy-track');
+      var desc = document.getElementById('v1-busy-desc');
+      if (sw) sw.setAttribute('aria-checked', String(!!stateV1.busyMode));
+      if (tr) tr.className = 'switch-track' + (stateV1.busyMode ? ' on' : '');
+      if (desc) desc.textContent = stateV1.busyMode ? 'Target super ringan aktif' : 'Ritme standar';
+    }
+
+    function renderBrolls() {
+      var list = document.getElementById('v1-broll-list');
+      var cnt = document.getElementById('v1-broll-count');
+      if (!list) return;
+      var done = 0;
+      var html = '';
+      for (var i = 0; i < stateV1.brolls.length; i++) {
+        var b = stateV1.brolls[i];
+        if (b.done) done++;
+        html += '<div class="check-row' + (b.done ? ' done' : '') + '" style="justify-content:space-between;">' +
+          '<label class="row-gap" style="flex:1;cursor:pointer;">' +
+            '<input type="checkbox" ' + (b.done ? 'checked' : '') + ' onchange="toggleBroll(\'' + b.id + '\')" />' +
+            '<span>' + escapeHtml(b.text) + '</span>' +
+          '</label>' +
+          '<button type="button" class="btn btn-danger btn-sm no-print" onclick="deleteBroll(\'' + b.id + '\')">×</button>' +
+        '</div>';
+      }
+      list.innerHTML = html;
+      if (cnt) cnt.textContent = done + '/' + stateV1.brolls.length;
+    }
+
+    function toggleBroll(id) {
+      for (var i = 0; i < stateV1.brolls.length; i++) if (stateV1.brolls[i].id === id) stateV1.brolls[i].done = !stateV1.brolls[i].done;
+      saveV1();
+      renderBrolls();
+    }
+
+    function addBroll(e) {
+      e.preventDefault();
+      var inp = document.getElementById('v1-broll-input');
+      if (!inp || !inp.value.trim()) return showToast('Tulis ide B-roll terlebih dahulu.');
+      stateV1.brolls.push({ id: 'br_' + Date.now(), text: inp.value.trim(), done: false });
+      inp.value = '';
+      saveV1();
+      renderBrolls();
+      showToast('Ide B-roll ditambahkan!');
+    }
+
+    function deleteBroll(id) {
+      stateV1.brolls = stateV1.brolls.filter(function (b) { return b.id !== id; });
+      saveV1();
+      renderBrolls();
+    }
+
+    function updateReflection(val) {
+      stateV1.reflection = val;
+      saveV1();
+    }
+
+    function renderV1() {
+      renderDateBar('v1');
+      renderV1Busy();
+      renderPhases('v1');
+      renderPrompts('v1');
+      renderBrolls();
+      var ref = document.getElementById('v1-reflection');
+      if (ref) ref.value = stateV1.reflection || '';
+      renderIdeaBank('v1');
+    }
+
+    // =========================================================================
+    // VERSI 2 SPECIFIC: TIMER 20-25-15, SCRIPT, TRACKER
+    // =========================================================================
+    var timerInterval = null;
+    var timerRunning = false;
+    var timerMode = 'research';
+    var timerSeconds = 20 * 60;
+
+    function formatClock(sec) {
+      var m = Math.floor(sec / 60);
+      var s = sec % 60;
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    function updateTimerUI() {
+      var disp = document.getElementById('v2-timer-display');
+      var btn = document.getElementById('v2-timer-toggle');
+      if (disp) disp.textContent = formatClock(timerSeconds);
+      if (btn) btn.textContent = timerRunning ? 'Jeda Timer' : 'Mulai Timer';
+    }
+
+    function setTimerPreset(mode, mins) {
+      pauseTimer();
+      timerMode = mode;
+      timerSeconds = mins * 60;
+      var p20 = document.getElementById('preset-20');
+      var p25 = document.getElementById('preset-25');
+      var p15 = document.getElementById('preset-15');
+      if (p20) p20.className = 'btn btn-sm ' + (mode === 'research' ? 'btn-coral' : 'btn-outline');
+      if (p25) p25.className = 'btn btn-sm ' + (mode === 'production' ? 'btn-coral' : 'btn-outline');
+      if (p15) p15.className = 'btn btn-sm ' + (mode === 'schedule' ? 'btn-coral' : 'btn-outline');
+      var note = document.getElementById('v2-timer-note');
+      if (note) {
+        if (mode === 'research') note.textContent = 'Fokus cari 1 masalah audiens & tulis hook pembuka.';
+        else if (mode === 'production') note.textContent = 'Rekam B-roll atau rakit slide Canva tanpa edit berlebihan.';
+        else note.textContent = 'Jadwalkan konten lalu balas komentar & DM yang masuk.';
+      }
+      updateTimerUI();
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        pauseTimer();
+      } else {
+        timerRunning = true;
+        updateTimerUI();
+        timerInterval = setInterval(function () {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerUI();
+          } else {
+            pauseTimer();
+            showToast('⏰ Waktu blok selesai! Boleh lanjut atau istirahat sebentar.');
+          }
+        }, 1000);
+      }
+    }
+
+    function pauseTimer() {
+      timerRunning = false;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerSeconds = timerMode === 'production' ? 25 * 60 : (timerMode === 'schedule' ? 15 * 60 : 20 * 60);
+      updateTimerUI();
+    }
+
+    function updateScript(field, val) {
+      stateV2.script[field] = val;
+      saveV2();
+    }
+
+    function useIdeaInScript(id) {
+      var found = stateV2.ideaBank.find(function (x) { return x.id === id; });
+      if (!found) return;
+      stateV2.script.hook = found.hook || found.title;
+      stateV2.script.body = found.title;
+      saveV2();
+      var h = document.getElementById('v2-script-hook');
+      var b = document.getElementById('v2-script-body');
+      if (h) h.value = stateV2.script.hook;
+      if (b) b.value = stateV2.script.body;
+      showToast('Ide dikirim ke Kerangka Naskah 3 Bagian!');
+    }
+
+    function copyScript() {
+      var txt = 'KERANGKA NASKAH 3 BAGIAN — By Hanadalynkid\n\n' +
+        '1. HOOK: ' + (stateV2.script.hook || '-') + '\n' +
+        '2. ISI: ' + (stateV2.script.body || '-') + '\n' +
+        '3. CTA: ' + (stateV2.script.cta || '-');
+      copyText(txt, 'Naskah 3 bagian disalin!');
+    }
+
+    function renderTracker() {
+      var tb = document.getElementById('v2-tracker-body');
+      if (!tb) return;
+      var html = '';
+      for (var i = 0; i < stateV2.tracker.length; i++) {
+        var r = stateV2.tracker[i];
+        html += '<tr>' +
+          '<td><select onchange="updateTracker(\'' + r.id + '\',\'status\',this.value)" style="min-width:96px;padding:6px;">' +
+            '<option value="Draf"' + (r.status === 'Draf' ? ' selected' : '') + '>Draf</option>' +
+            '<option value="Terjadwal"' + (r.status === 'Terjadwal' ? ' selected' : '') + '>Terjadwal</option>' +
+            '<option value="Terbit"' + (r.status === 'Terbit' ? ' selected' : '') + '>Terbit</option>' +
+          '</select></td>' +
+          '<td><input type="text" value="' + escapeHtml(r.title) + '" oninput="updateTracker(\'' + r.id + '\',\'title\',this.value)" style="min-width:160px;padding:6px;" /></td>' +
+          '<td><input type="text" value="' + escapeHtml(r.platform) + '" oninput="updateTracker(\'' + r.id + '\',\'platform\',this.value)" style="min-width:120px;padding:6px;" /></td>' +
+          '<td><input type="text" value="' + escapeHtml(r.notes) + '" oninput="updateTracker(\'' + r.id + '\',\'notes\',this.value)" style="min-width:150px;padding:6px;" /></td>' +
+          '<td class="no-print"><button type="button" class="btn btn-danger btn-sm" onclick="deleteTracker(\'' + r.id + '\')">×</button></td>' +
+        '</tr>';
+      }
+      tb.innerHTML = html;
+    }
+
+    function addTrackerRow() {
+      stateV2.tracker.push({ id: 'tr_' + Date.now(), status: 'Draf', title: '', platform: 'Instagram Reels', notes: '' });
+      saveV2();
+      renderTracker();
+      showToast('Baris tracker baru ditambahkan.');
+    }
+
+    function updateTracker(id, field, val) {
+      for (var i = 0; i < stateV2.tracker.length; i++) if (stateV2.tracker[i].id === id) stateV2.tracker[i][field] = val;
+      saveV2();
+    }
+
+    function deleteTracker(id) {
+      stateV2.tracker = stateV2.tracker.filter(function (r) { return r.id !== id; });
+      saveV2();
+      renderTracker();
+    }
+
+    function renderV2() {
+      renderDateBar('v2');
+      updateTimerUI();
+      renderPhases('v2');
+      var h = document.getElementById('v2-script-hook');
+      var b = document.getElementById('v2-script-body');
+      var c = document.getElementById('v2-script-cta');
+      if (h) h.value = stateV2.script.hook || '';
+      if (b) b.value = stateV2.script.body || '';
+      if (c) c.value = stateV2.script.cta || '';
+      renderPrompts('v2');
+      renderIdeaBank('v2');
+      renderTracker();
+    }
+
+    // =========================================================================
+    // SUMMARY COPY & SAFE RESET
+    // =========================================================================
+    function copySummary(ver) {
+      if (ver === 'v1') {
+        var txt = 'RINGKASAN VERSI 1 (' + formatDateID(stateV1.activeDate) + ') — By Hanadalynkid\n' +
+          'Mode Hari Sibuk: ' + (stateV1.busyMode ? 'Aktif' : 'Nonaktif') + '\n\n' +
+          'BANK IDE:\n' + stateV1.ideaBank.map(function (i) { return '- ' + i.title + (i.hook ? ' | Hook: ' + i.hook : ''); }).join('\n') +
+          '\n\nREFLEKSI:\n' + (stateV1.reflection || '-');
+        copyText(txt, 'Ringkasan Versi 1 disalin!');
+      } else {
+        var txt2 = 'RINGKASAN VERSI 2 (' + formatDateID(stateV2.activeDate) + ') — By Hanadalynkid\n\n' +
+          'NASKAH 3 BAGIAN:\nHook: ' + (stateV2.script.hook || '-') + '\nIsi: ' + (stateV2.script.body || '-') + '\nCTA: ' + (stateV2.script.cta || '-') +
+          '\n\nBANK IDE:\n' + stateV2.ideaBank.map(function (i) { return '- ' + i.title + (i.hook ? ' | Hook: ' + i.hook : ''); }).join('\n');
+        copyText(txt2, 'Ringkasan Versi 2 disalin!');
+      }
+    }
+
+    function resetWorkspace(ver) {
+      if (ver === 'v1') {
+        stateV1 = createDefaultV1();
+        saveV1();
+        renderV1();
+        showToast('Workspace Versi 1 direset. Data Versi 2 tetap aman!');
+      } else {
+        pauseTimer();
+        stateV2 = createDefaultV2();
+        saveV2();
+        renderV2();
+        showToast('Workspace Versi 2 direset. Data Versi 1 tetap aman!');
+      }
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', function () {
+      renderQuiz();
+      renderV1();
+      renderV2();
+      var savedView = safeGet(KEY_VIEW);
+      if (savedView === 'v1' || savedView === 'v2' || savedView === 'intro') {
+        switchView(savedView);
+      } else {
+        switchView('intro');
+      }
+    });
+  </script>
+</body>
+</html>
